@@ -1,97 +1,180 @@
 /* ML Applications in Anthropology: page-only styles.
-   The page loads the briannaimm.com stylesheet first (tokens, header,
-   background, hero, cards, prose, footer, light and dark themes). This file
-   adds only what the maps, statistics, clusters, and charts need, and uses
-   the site's tokens so both themes work. See DESIGN.md in briannarimm.github.io. */
+   The page loads paper.css of briannaimm.com first (tokens, fonts, header, footer, labels, buttons,
+   section heads, reading text). This file adds only what this page has: the head with the photo,
+   the columns, the big numbers, the maps, the keys, the clusters and the charts.
+   The look is the newspaper design of the site: a white page, rules and hairlines in place of
+   boxes, three type roles. See DESIGN.md in briannarimm.github.io. */
 
-:root {
-  /* Cluster colors match the map markers: black, green, red. */
-  --c1: #7a828d;
-  --c2: #3f8f5a;
-  --c3: #c2504a;
+.project { padding-top: 1.25rem; }
+.project section { scroll-margin-top: 1rem; }
+.project .prose > :last-child { margin-bottom: 0; }
+.project .prose + .cols, .project .cols + .stats { margin-top: 1.25rem; }
+.project code { padding: .1em .3em; border-radius: 3px; background: var(--code-bg); font-size: .85em; }
+.project :not(pre) > code { white-space: nowrap; }
+.project .more { display: inline-flex; align-items: center; gap: .3rem; }
+
+/* ---------- the head: title at the left, photo at the right ---------- */
+.project-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 2.25rem; align-items: start; padding-bottom: 1.25rem; }
+.project-head h1 { margin: 0 0 .2em; }
+.project-head .subtitle { margin-bottom: 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.project-photo { margin: 0; }
+.project-photo img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 60%; }
+.project-photo figcaption { margin-top: .4rem; color: var(--muted); font: 400 .75rem/1.4 var(--font-ui); }
+.project-photo figcaption b { color: var(--fg); }
+
+/* The sections of the page, as a row of plain links between two hairlines. */
+.page-toc { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1.25rem; padding: .55rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); font: 500 .8125rem/1.4 var(--font-ui); }
+.page-toc span { color: var(--muted); font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+/* The padding gives each link a height of 24px or more for a finger. */
+.page-toc a { display: inline-block; padding: .2rem 0; color: var(--fg); text-decoration: none; }
+.project .crumbs a { display: inline-flex; align-items: center; gap: .3rem; padding: .25rem 0; }
+.page-toc a:hover { text-decoration: underline; }
+
+/* ---------- columns with a hairline between them: the main part and a rail ---------- */
+.cols { --gap: 2.5rem; display: grid; grid-template-columns: minmax(0, 1fr) 18rem; gap: var(--gap); }
+.cols.even { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.cols > * { position: relative; min-width: 0; }
+.cols > * + *::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--gap) / -2); border-left: 1px solid var(--border); }
+/* Text of a rail is small and in the sans. A label (kicker, kind) keeps its own style. */
+.rail p:not([class]), .rail li { color: var(--text-soft); font: 400 .84rem/1.45 var(--font-ui); }
+.rail p:not([class]) { margin: 0 0 .6rem; }
+.rail > :last-child, .rail-block > :last-child { margin-bottom: 0; }
+.rail-block + .rail-block { margin-top: 1.5rem; }
+.rail-note { margin: .45rem 0 0; color: var(--muted); font: 400 .75rem/1.45 var(--font-ui); }
+.kind { margin: 0 0 .2rem; color: var(--accent-pink); font: 700 .68rem/1.4 var(--font-ui); letter-spacing: .06em; text-transform: uppercase; }
+
+/* Short entries under each other, with hairlines between them. */
+.entries { margin: 0; padding: 0; list-style: none; }
+.entries li { padding: .8rem 0; border-top: 1px solid var(--border); }
+.entries li:first-child { padding-top: 0; border-top: 0; }
+.entries li:last-child { padding-bottom: 0; }
+.entries h3 { font-size: 1.15rem; line-height: 1.22; }
+.entries h3 + p { margin: .3rem 0 .45rem; }
+
+/* A list of facts: the name at the left, the value at the right. */
+.facts, .key { margin: 0 0 .6rem; padding: 0; list-style: none; }
+.facts li, .key li { display: flex; align-items: center; gap: .55rem; padding: .32rem 0; color: var(--fg); font-size: .8rem; }
+.facts li + li, .key li + li { border-top: 1px solid var(--border); }
+.facts b { font-weight: 700; }
+.facts a, .key span { margin-left: auto; }
+.key span { color: var(--muted); font-variant-numeric: tabular-nums lining-nums; }
+.key img { width: 1.5rem; height: 1.5rem; object-fit: contain; }
+/* The marker colors of the cluster map (Folium's black, green and red). They are a key to the map, not a palette of the page. */
+.dot { flex: none; display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; }
+.dot.c1 { background: #000; }
+.dot.c2 { background: #008000; }
+.dot.c3 { background: #f00; }
+
+/* ---------- big numbers ---------- */
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem 2rem; margin: 0; padding: 1rem 0 1.1rem; border-top: 1px solid var(--fg); border-bottom: 1px solid var(--border); list-style: none; }
+.stats li::before { content: ""; display: block; width: 2rem; height: 4px; margin-bottom: .6rem; background: var(--fig-blue); }
+.stats li:nth-child(even)::before { background: var(--fig-pink); }
+.stats b { display: block; font: 700 clamp(2rem, 5vw, 2.75rem)/1 var(--font-title); font-variant-numeric: lining-nums; letter-spacing: -.01em; }
+.stats span { display: block; margin-top: .4rem; color: var(--text-soft); font: 400 .85rem/1.4 var(--font-ui); }
+
+/* ---------- figures: a black rule, a bold title in the sans, then the content and its notes ---------- */
+.figure { margin: 0; padding-top: .7rem; border-top: 1px solid var(--fg); }
+.figure > figcaption { margin: 0 0 .25rem; color: var(--fg); font: 700 1rem/1.3 var(--font-ui); }
+.fig-sub { margin: 0 0 .7rem; color: var(--muted); font: 400 .8rem/1.45 var(--font-ui); }
+.fig-note { margin: .55rem 0 0; color: var(--muted); font: 400 .75rem/1.45 var(--font-ui); }
+.figure > figcaption + .table-wrap { margin-top: .55rem; }
+
+/* Tables: the sans, a black rule under the head, hairlines between the rows. */
+.table-wrap { overflow-x: auto; }
+.data-table, .bartable { width: 100%; border-collapse: collapse; font: 400 .85rem/1.4 var(--font-ui); font-variant-numeric: tabular-nums lining-nums; }
+.data-table th, .data-table td, .bartable th, .bartable td { padding: .45rem .9rem .45rem 0; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+.data-table thead th, .bartable thead th { border-bottom: 1px solid var(--fg); color: var(--fg); font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; vertical-align: bottom; }
+.data-table td { color: var(--text-soft); }
+.data-table td:first-child { white-space: nowrap; }
+
+/* The Folium maps are pages of their own, shown in a frame. */
+.map iframe { display: block; width: 100%; height: 34rem; border: 1px solid var(--border); background: var(--card-fill); }
+
+/* ---------- the elbow curve: a small line chart ---------- */
+.elbow { margin: 0 0 .6rem; }
+.elbow svg { display: block; width: 100%; height: auto; overflow: visible; }
+.elbow .axis { stroke: var(--border); stroke-width: 1; }
+.elbow .line { fill: none; stroke: var(--fig-blue); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.elbow circle { fill: var(--fig-blue); stroke: var(--bg); stroke-width: 2; }
+.elbow .pick circle { fill: var(--fig-pink); }
+.elbow text { fill: var(--muted); font: 500 11px var(--font-ui); font-variant-numeric: tabular-nums lining-nums; text-anchor: middle; }
+.elbow .pick text { fill: var(--fg); font-weight: 700; }
+.elbow figcaption { margin-top: .2rem; color: var(--muted); font: 400 .75rem/1.45 var(--font-ui); }
+
+/* ---------- the clusters: three columns with hairlines ---------- */
+.sub-head { margin: 2rem 0 .8rem; padding-top: .55rem; border-top: 1px solid var(--fg); font-size: 1.3rem; }
+.clusters { --gap: 2rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.cluster { position: relative; min-width: 0; }
+.cluster + .cluster::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--gap) / -2); border-left: 1px solid var(--border); }
+.cluster-n { margin: 0; font: 700 2.75rem/1 var(--font-title); font-variant-numeric: lining-nums; letter-spacing: -.01em; }
+.cluster h4 { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .45rem; margin: .45rem 0 .4rem; font: 700 .95rem/1.3 var(--font-ui); }
+.cluster h4 .dot { align-self: center; }
+.cluster h4 span { color: var(--muted); font-size: .75rem; font-weight: 500; }
+.cluster ul { margin: 0; padding-left: 1.1rem; color: var(--text-soft); font: 400 .88rem/1.45 var(--font-ui); }
+.cluster li + li { margin-top: .25rem; }
+
+/* The finding: a tint under a 2px rule in the color of its label, like an aside of the blog. */
+.finding { max-width: 46rem; margin: 1.5rem 0 0; padding: .8rem 1rem .9rem; border-top: 2px solid #2b4e6f; background: #eaf1f8; color: var(--text-soft); font: 400 .95rem/1.5 var(--font-ui); }
+.finding p { margin: 0; }
+.finding strong { color: var(--fg); }
+.finding .finding-label { margin: 0 0 .4rem; color: #2b4e6f; font: 700 .72rem/1.3 var(--font-ui); letter-spacing: .06em; text-transform: uppercase; }
+
+/* ---------- charts: a table whose cells have bars. One color, and pink for the most common value of a cluster. ---------- */
+.chart-intro { max-width: 46rem; margin: 0 0 1rem; color: var(--text-soft); font: 400 .9rem/1.5 var(--font-ui); }
+.chart-grid { --gap: 2.5rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem var(--gap); align-items: start; }
+.chart-grid > * { position: relative; min-width: 0; }
+.chart-grid > :nth-child(even)::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--gap) / -2); border-left: 1px solid var(--border); }
+.bartable { font-size: .8rem; table-layout: fixed; }
+.bartable th:first-child { width: 31%; }
+.bartable th:last-child, .bartable td.all { width: 2.6rem; padding-right: 0; color: var(--muted); text-align: right; }
+.bartable thead th span { color: var(--muted); font-weight: 500; }
+.bartable tbody th { color: var(--text-soft); font-weight: 400; }
+.bartable td { white-space: nowrap; }
+.bartable td.zero { color: var(--muted); }
+.bartable td.top { color: var(--fg); font-weight: 700; }
+.bartable .b { display: inline-block; width: calc(var(--v) / var(--max) * (100% - 1.9rem)); min-width: 2px; height: .7rem; margin-right: .35rem; background: var(--fig-blue); vertical-align: -.05rem; }
+.bartable .top .b { background: var(--fig-pink); }
+.chart-grid + .note { margin-top: 1.25rem; }
+.project .note { max-width: 46rem; }
+.project .note + .note { margin-top: .5rem; }
+
+/* Code: between a black rule and a hairline. */
+/* A long line may go past the reading column, as far as the page is wide. After that the block scrolls. */
+.project pre { width: fit-content; min-width: 100%; max-width: min(72rem, 100vw - 2.5rem); margin: 1rem 0; padding: .9rem 0; border-top: 1px solid var(--fg); border-bottom: 1px solid var(--border); background: none; overflow-x: auto; font-size: .82rem; line-height: 1.55; }
+.project pre code { padding: 0; background: none; font-size: 1em; }
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 62rem) {
+  .cols, .cols.even { grid-template-columns: 1fr; gap: 1.25rem; }
+  .cols > * + * { padding-top: 1.1rem; border-top: 1px solid var(--border); }
+  .cols > * + *::before { display: none; }
+  .chart-grid { grid-template-columns: 1fr; }
+  .chart-grid > :nth-child(even)::before { display: none; }
+  /* A rail under its figure has room for two columns. */
+  .rail:has(.rail-block) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 2rem; }
+  .rail:has(.rail-block) .rail-block + .rail-block { margin-top: 0; }
 }
-:root[data-theme="light"] { --c1: #23272e; }
-
-.crumbs { padding-top: 2rem; margin-bottom: 0; }
-.hero { padding-top: 1rem; }
-
-/* In-page section menu */
-.page-toc { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1rem; }
-.page-toc a {
-  padding: 0.4rem 0.95rem; border-radius: 999px; font-size: 0.9rem;
-  border: 1px solid var(--border); background: var(--card); color: var(--muted);
-  transition: color 0.2s, border-color 0.2s;
+@media (max-width: 42rem) {
+  .project-head { grid-template-columns: 1fr; gap: 1.1rem; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .clusters { grid-template-columns: 1fr; gap: 0; }
+  .cluster + .cluster { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+  .cluster + .cluster::before { display: none; }
+  .rail:has(.rail-block) { grid-template-columns: 1fr; }
+  .map iframe { height: 26rem; }
+  .data-table { font-size: .78rem; }
+  .data-table th, .data-table td { padding-right: .6rem; }
+  .data-table thead th { font-size: .68rem; }
+  .bartable th, .bartable td { padding-right: .5rem; }
+  .bartable th:first-child { width: 34%; }
+  /* The column heads are short lines here: the name, and the size of the cluster under it. */
+  .bartable thead th { font-size: .72rem; letter-spacing: 0; text-transform: none; white-space: nowrap; }
+  .bartable thead th span { display: block; }
+  .bartable th:last-child, .bartable td.all { width: 2.1rem; }
 }
-.page-toc a:hover { color: var(--fg); border-color: var(--accent-blue); }
-
-.block { max-width: 62rem; }
-.block > p:not(.note):not(.prose), .block > .prose { color: var(--text-soft); }
-.block > p a:not(.btn), .note a, figcaption a, .callout a, #credits li a {
-  color: var(--accent-blue); text-decoration: underline;
-  text-decoration-color: var(--hover-line); text-underline-offset: 0.2em;
+@media print {
+  .page-toc, .actions, .crumbs { display: none; }
+  .map iframe { height: 22rem; }
+  .figure, .cluster, .finding { break-inside: avoid; }
 }
-.note { color: var(--muted); font-size: 0.95rem; max-width: 44rem; }
-
-/* Statistics */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1rem; margin: 2.5rem 0 2rem; }
-.stat {
-  padding: 1.3rem; border-radius: 1.2rem; background: var(--card-fill), var(--card);
-  border: 1px solid var(--border); box-shadow: var(--shadow-1);
-  color: var(--muted); font-size: 0.92rem; line-height: 1.45;
-}
-.stat b {
-  display: block; font-weight: 300; font-size: 2.6rem; line-height: 1.1; margin-bottom: 0.3rem;
-  color: var(--accent-blue);
-}
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1.25rem; }
-.cards .card p { color: var(--muted); }
-
-/* Data table */
-.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 1.2rem; background: var(--card-fill), var(--card); box-shadow: var(--shadow-1); }
-.table-wrap table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
-.table-wrap th, .table-wrap td { text-align: left; padding: 0.85rem 1.1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
-.table-wrap tr:last-child td { border-bottom: 0; }
-.table-wrap th { color: var(--accent-pink); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; }
-.table-wrap td { color: var(--muted); }
-code { background: var(--code-bg); padding: 0.1rem 0.4rem; border-radius: 0.35rem; font-size: 0.88em; color: var(--fg); }
-pre { margin: 0 0 1.5rem; padding: 1.2rem 1.4rem; border-radius: 1.2rem; overflow-x: auto; background: var(--code-bg); border: 1px solid var(--border); font-size: 0.88rem; line-height: 1.6; }
-pre code { background: none; padding: 0; }
-
-/* Interactive maps (Folium pages in iframes) */
-.mapbox { margin: 2rem 0; border-radius: 1.2rem; overflow: hidden; border: 1px solid var(--border); background: var(--card); box-shadow: var(--shadow-2); }
-.mapbox iframe { display: block; width: 100%; height: 34rem; border: 0; background: #fff; }
-.mapbox figcaption { padding: 0.8rem 1.2rem; font-size: 0.9rem; color: var(--muted); border-top: 1px solid var(--border); }
-
-.legend { display: flex; flex-wrap: wrap; gap: 0.6rem; list-style: none; padding: 0; margin: 0; }
-.legend li { display: flex; align-items: center; gap: 0.6rem; padding: 0.3rem 0.95rem 0.3rem 0.35rem; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--muted); font-size: 0.9rem; }
-.legend img { width: 1.9rem; height: 1.9rem; background: #fff; border-radius: 50%; padding: 3px; }
-
-/* Clusters */
-.clusters { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.25rem; margin: 1.5rem 0; }
-.cluster { padding: 1.6rem; border-radius: 1.2rem; background: var(--card-fill), var(--card); border: 1px solid var(--border); border-top: 4px solid var(--cc); box-shadow: var(--shadow-1); }
-.cluster .n { font-weight: 300; font-size: 2.8rem; line-height: 1; }
-.cluster h3.sub { margin: 0.4rem 0 0.6rem; font-size: 1.15rem; }
-.cluster ul { margin: 0; padding-left: 1.1rem; color: var(--muted); font-size: 0.97rem; }
-.cluster li { margin-bottom: 0.3rem; }
-
-.callout {
-  margin: 2rem 0; padding: 1.3rem 1.6rem; border-radius: 1.2rem; color: var(--text-soft);
-  border: 1px solid var(--border); border-left: 3px solid var(--accent-blue); background: var(--card);
-}
-.callout strong { color: var(--fg); }
-
-/* Charts are PNGs on white, so they sit on a light frame in both themes. */
-.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1.25rem; }
-.gallery figure { margin: 0; padding: 0.7rem; border-radius: 1.2rem; background: #f6f4ef; border: 1px solid var(--border); box-shadow: var(--shadow-1); }
-.gallery img { display: block; width: 100%; height: auto; border-radius: 0.7rem; }
-.gallery figcaption { text-align: center; font-size: 0.88rem; color: #4a463e; padding: 0.5rem 0 0.2rem; }
-
-#credits ul { color: var(--text-soft); padding-left: 1.1rem; }
-.foot-license { margin-top: 0.5rem !important; font-size: 0.82rem; }
-
-@media (max-width: 40rem) {
-  .mapbox iframe { height: 26rem; }
-}
-
-/* The project title is longer than the home page's, so it is set a little smaller. */
-.hero h1 { font-size: clamp(2.2rem, 5.5vw, 3.9rem); line-height: 1.12; }

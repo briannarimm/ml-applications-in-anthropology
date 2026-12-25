@@ -30,7 +30,7 @@ The icons in [assets/icons](assets/icons) come from [the Noun Project](https://t
 
 Both header images have the [Pixabay license](https://pixabay.com/service/license/).
 
-* `assets/images/cows.jpg`: [photo](https://pixabay.com/photos/cows-cattle-grazing-mammals-203460/) by [Pixel-Sepp](https://pixabay.com/users/pixel-sepp-69900/).
+* `assets/images/cows.jpg` and its smaller copy `assets/images/cows-800.jpg`: [photo](https://pixabay.com/photos/cows-cattle-grazing-mammals-203460/) by [Pixel-Sepp](https://pixabay.com/users/pixel-sepp-69900/).
 * `assets/images/clustering.jpg`: [photo](https://pixabay.com/photos/maps-pages-papers-vintage-1854199/) by [Pexels](https://pixabay.com/users/pexels-2286921/).
 
 ## Software
